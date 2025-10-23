@@ -1,7 +1,12 @@
+
 function love.load()
+  math.randomseed(os.time())
+
   anim8 = require 'lib/anim8'
   sti = require 'lib/sti'
   cam = require 'lib/camera'
+
+  dungeon = require 'dungeon'
   camera = cam()
   love.graphics.setDefaultFilter('nearest', 'nearest')
   STEPS = 64
@@ -20,6 +25,8 @@ function love.load()
   player.animations.left = anim8.newAnimation(player.grid('1-2', 2), 0.1)
   player.animations.right = anim8.newAnimation(player.grid('1-2', 3), 0.1)
   player.animations.up = anim8.newAnimation(player.grid('1-2', 4), 0.1)
+  dungeon.init()
+  print(dungeon.get(10, 10))
   player.anim = player.animations.left
 end
 
@@ -27,7 +34,6 @@ function love.update(dt)
   local increment = player.speed * dt
   if MovementRemaining > 0 then
     increment = player.speed * dt
-    print("MovementRemaining is ", MovementRemaining)
     if MovingDirection == "right" then
       player.x = player.x + increment
     end
